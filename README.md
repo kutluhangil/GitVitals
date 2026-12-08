@@ -3,7 +3,7 @@
 <img src="docs/media/hero.svg" alt="GitVitals — a repo URL gets a heartbeat, a health score, metrics, languages and a risk panel, next to a developer card" width="100%">
 
 <p>
-  <a href="https://repository-insights-kappa.vercel.app"><img alt="Live" src="https://img.shields.io/badge/live-check%20a%20repo-3fb950?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="https://gitvitals.kutluhangil.dev"><img alt="Live" src="https://img.shields.io/badge/live-check%20a%20repo-3fb950?style=for-the-badge&labelColor=0d1117"></a>
   <img alt="Stack" src="https://img.shields.io/badge/React%20%2B%20Express-GitHub%20REST-58a6ff?style=for-the-badge&labelColor=0d1117">
   <img alt="Exports" src="https://img.shields.io/badge/export-PDF%20%C2%B7%20PNG%20%C2%B7%20GIF%20%C2%B7%20SVG-d29922?style=for-the-badge&labelColor=0d1117">
   <img alt="Account" src="https://img.shields.io/badge/sign--up-not%20needed-3fb950?style=for-the-badge&labelColor=0d1117">
