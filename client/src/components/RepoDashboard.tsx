@@ -12,8 +12,6 @@ import {
 } from "lucide-react";
 import { MetricCard } from "./MetricCard";
 import { HealthMeter } from "./HealthMeter";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 import { useToast } from "@/hooks/use-toast";
 
 interface RepoDashboardProps {
@@ -61,6 +59,10 @@ export function RepoDashboard({ data }: RepoDashboardProps) {
     try {
       const element = document.getElementById("repo-report");
       if (!element) return;
+      const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
       const canvas = await html2canvas(element, { scale: 2, backgroundColor: "#0f0f0f" });
       const imgData = canvas.toDataURL("image/jpeg", 0.9);
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });

@@ -1,8 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Share2, Layers, Sparkles, Minimize2, ImageDown, Github, Copy, Check as CheckIcon, LayoutTemplate, RectangleHorizontal } from "lucide-react";
-import html2canvas from "html2canvas";
-import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { useToast } from "@/hooks/use-toast";
 import { useApp } from "@/context/AppContext";
 
@@ -457,6 +455,7 @@ export function DeveloperCard({ data }: DeveloperCardProps) {
     const el = getCardEl();
     if (!el) return;
     try {
+      const { default: html2canvas } = await import("html2canvas");
       const canvas = await html2canvas(el, { scale: 3, useCORS: true, backgroundColor: null });
       const link = document.createElement("a");
       link.download = `${data.overview.username}-gitvitals-${variant}.png`;
@@ -477,6 +476,11 @@ export function DeveloperCard({ data }: DeveloperCardProps) {
     try {
       const FRAMES = 20;
       const DELAY  = 6; // ~60ms per frame ≈ 2s loop
+
+      const [{ default: html2canvas }, { GIFEncoder, quantize, applyPalette }] = await Promise.all([
+        import("html2canvas"),
+        import("gifenc"),
+      ]);
 
       // Capture the base canvas once at scale 2
       const baseCanvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });

@@ -1,14 +1,16 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Sun, Moon, GitCompare, ArrowRight, BarChart3, User, GitMerge, Clock, Trash2 } from "lucide-react";
 import { GitAnimation } from "@/components/GitAnimation";
-import { Dashboard } from "@/components/Dashboard";
-import { CompareView } from "@/components/CompareView";
 import { useAnalyzeRepo, useCompareRepos } from "@/hooks/use-analyze";
 import { useToast } from "@/hooks/use-toast";
 import { useApp } from "@/context/AppContext";
 import { getHistory, addToHistory, clearHistory, type HistoryItem } from "@/hooks/use-history";
 import { Footer } from "@/components/Footer";
+
+// The reports bring the chart library with them, so they load with the first analysis.
+const Dashboard = lazy(() => import("@/components/Dashboard").then((m) => ({ default: m.Dashboard })));
+const CompareView = lazy(() => import("@/components/CompareView").then((m) => ({ default: m.CompareView })));
 
 const T = {
   en: {
@@ -406,8 +408,10 @@ export default function Home() {
                 )}
               </div>
 
-              {data && <Dashboard data={data} />}
-              {compareData && <CompareView data={compareData} />}
+              <Suspense fallback={null}>
+                {data && <Dashboard data={data} />}
+                {compareData && <CompareView data={compareData} />}
+              </Suspense>
 
               <div className="py-10 text-center">
                 <button onClick={reset}
